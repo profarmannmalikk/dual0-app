@@ -67,8 +67,7 @@ object AppRepository {
             .mapNotNull { ri ->
                 val activity = ri.activityInfo ?: return@mapNotNull null
                 val pkg = activity.packageName ?: return@mapNotNull null
-                val ai: ApplicationInfo = ri.applicationInfo ?: activity.applicationInfo
-                    ?: return@mapNotNull null
+                val ai: ApplicationInfo = activity.applicationInfo ?: return@mapNotNull null
                 val label = ri.loadLabel(pm)?.toString() ?: pkg
                 val icon = try { ri.loadIcon(pm) } catch (e: Exception) { null }
                 AppItem(
