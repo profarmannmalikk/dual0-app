@@ -47,3 +47,23 @@ DualSpaceApp/
 True app/data isolation between profiles requires device-owner/admin APIs or the
 built-in **Private Spaces** feature (Android 15+). This app provides an in-app
 dual-space experience and links out to the system Private Space settings when available.
+
+## Build on GitHub (no local SDK / no IDE needed)
+
+A ready-made CI workflow is included at `.github/workflows/android.yml`.
+
+1. Create a repository on https://github.com/new (e.g. `dual-space-app`)
+2. Push this project:
+   ```bash
+   git init .
+   git add .
+   git commit -m "Dual Space app"
+   git branch -M main
+   git remote add origin https://github.com/<your-username>/dual-space-app.git
+   git push -u origin main
+   ```
+3. Open the repo → **Actions** tab → the workflow runs automatically and builds `app-debug.apk`
+4. Download the APK: click the latest run → **Artifacts** → `dualspace-debug-apk`
+5. Optional: tag a release (`git tag v1.0 && git push origin v1.0`) and the workflow attaches the APK to the GitHub Release automatically.
+
+You can also trigger builds manually: Actions → "Android CI" → **Run workflow**.
