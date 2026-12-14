@@ -60,15 +60,22 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateTabs(selectedId: Int) {
-        val selectedBg = androidx.core.content.ContextCompat.getDrawable(
-            this, R.drawable.tab_selected_bg
-        )
-        binding.tabMain.background =
-            if (selectedId == Space.SPACE_MAIN) selectedBg else null
-        binding.tabPrivate.background =
-            if (selectedId == Space.SPACE_SECONDARY) selectedBg else null
-        binding.tabMain.isSelected = selectedId == Space.SPACE_MAIN
-        binding.tabPrivate.isSelected = selectedId == Space.SPACE_SECONDARY
+        val mainSelected = selectedId == Space.SPACE_MAIN
+        // Rounded backgrounds for both tabs; dimmed when not selected
+        val mainBg = androidx.core.content.ContextCompat.getDrawable(
+            this, R.drawable.tab_main_bg
+        )?.mutate()
+        mainBg?.alpha = if (mainSelected) 255 else 70
+        binding.tabMain.background = mainBg
+
+        val privBg = androidx.core.content.ContextCompat.getDrawable(
+            this, R.drawable.tab_private_bg
+        )?.mutate()
+        privBg?.alpha = if (!mainSelected) 255 else 70
+        binding.tabPrivate.background = privBg
+
+        binding.tabMain.isSelected = mainSelected
+        binding.tabPrivate.isSelected = !mainSelected
     }
 
     private fun currentSpaceId(): Int =
