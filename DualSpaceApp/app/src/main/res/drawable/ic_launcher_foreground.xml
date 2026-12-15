@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Two overlapping "spaces" -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,34 h28 v28 h-28 z" />
+    <path
+        android:fillColor="#B3D0FF"
+        android:pathData="M46,46 h28 v28 h-28 z" />
+</vector>

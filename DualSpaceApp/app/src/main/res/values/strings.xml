@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dual Space</string>
+    <string name="space_main">Main Space</string>
+    <string name="space_private">Private Space</string>
+    <string name="app_count_format">%1$d apps available</string>
+    <string name="empty_space">No apps in this space yet.\nTap “Add apps” to pin some.</string>
+    <string name="open_os_private_space">Open Android Private Space settings</string>
+    <string name="add_apps">Add apps</string>
+    <string name="lock_space">Lock</string>
+    <string name="picker_title">Choose apps to add</string>
+    <string name="back">Back</string>
+    <string name="app_icon">App icon</string>
+</resources>
