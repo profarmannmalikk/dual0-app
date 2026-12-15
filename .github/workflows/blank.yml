@@ -11,6 +11,9 @@ jobs:
   build-debug-apk:
     name: Build Debug APK
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./DualSpaceApp
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
